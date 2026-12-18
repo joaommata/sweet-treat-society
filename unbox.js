@@ -82,7 +82,7 @@
     // camera: tilts down to look into the box once it's open
     const c = seg(p, 0.34, 0.62);
     const R = lerp(56, 30, c), Z = lerp(-12, -3, c);
-    rig.style.transform = `translateY(${lerp(0, mobile ? 10 : 0, c)}px) rotateX(${R}deg) rotateZ(${Z}deg) scale(${lerp(1, 0.86, c)})`;
+    rig.style.transform = `translateY(${lerp(0, mobile ? 95 : 0, c)}px) rotateX(${R}deg) rotateZ(${Z}deg) scale(${lerp(1, mobile ? 0.8 : 0.86, c)})`;
     shadow.style.opacity = String(lerp(1, 0.75, c));
 
     // 1. the tape peels back from its right end and curls over itself, then lifts away
@@ -128,7 +128,7 @@
     });
 
     // captions on the left: the headline, then the call to action at the end
-    const windows = [[-1, 0, 0.6, 0.66], [0.66, 0.74, 2, 3]];
+    const windows = mobile ? [[-1, 0, 0.22, 0.3], [0.66, 0.74, 2, 3]] : [[-1, 0, 0.6, 0.66], [0.66, 0.74, 2, 3]];
     beats.forEach((el, i) => {
       const [a, b, c2, d] = windows[i];
       const o = Math.min(clamp((p - a) / (b - a)), 1 - clamp((p - c2) / (d - c2)));

@@ -111,17 +111,19 @@
 
 @media (max-width: 860px) {
   .unbox { height: 230vh; }
-  .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 28px; top: 60px; height: calc(100vh - 60px); }
-  .copy { min-height: 230px; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto minmax(0, 1fr); align-items: start; padding-top: 24px; top: 60px; height: calc(100vh - 60px); height: calc(100svh - 60px); }
+  .scene { min-height: 0; }
+  .copy { min-height: 200px; }
   .beat h1 { font-size: clamp(38px, 10vw, 56px); }
   .beat h2 { font-size: clamp(32px, 8.5vw, 46px); }
   .beat .lede { font-size: 17px; margin-top: 14px; }
-  .scroll-hint { display: none; }
-  .rig, .shadow { left: 50%; }
+  .scroll-hint { margin-top: 18px; }
+  .scroll-hint::after { height: 22px; }
+  .rig, .shadow { left: 50%; top: 40%; }
   .beat .btn-ghost { display: none; }
-  .box { --w: 236px; --d: 172px; --l: 72px; }
-  .seal { width: 170px; height: 76px; margin: -38px 0 0 -85px; }
-  .tape-shadow { width: 170px; height: 76px; margin: -36px 0 0 -82px; }
+  .box { --w: 262px; --d: 190px; --l: 80px; }
+  .seal { width: 190px; height: 85px; margin: -42px 0 0 -95px; }
+  .tape-shadow { width: 190px; height: 85px; margin: -40px 0 0 -92px; }
   .slip { width: 230px; margin-left: -115px; margin-top: -48px; padding: 20px 18px 16px; }
   .slip p { font-size: 23px; }
   .shadow { width: 400px; height: 280px; margin: -140px 0 0 -200px; }
