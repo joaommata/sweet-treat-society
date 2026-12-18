@@ -7,7 +7,7 @@
 When you want to change something, just ask Claude:
 1. Go to claude.ai/code and pick this repository (sweet-treat-society).
 2. Type what you want, in plain words. For example:
-   - "Add last Saturday's box to the archive: cardamom bun + plum tart." (attach the photo, or upload it to the `images` folder on GitHub first)
+   - "Add last Saturday's box to the archive: cardamom bun + plum tart." (attach the photos — as many as you posted — or upload them to the `images` folder on GitHub first)
    - "No box on 14 February."
    - "Add a Lisbon pop-up on 3 April."
    - "Change the price to €8."
@@ -34,7 +34,7 @@ Hosted on Netlify, which redeploys automatically on every push to `main`.
 - The site works out the next Saturday and its Tuesday deadline automatically (main.js).
 
 ## Common requests
-- **After a Saturday**: add that box to the TOP of `archive` in content.js (`label`, `date`, `menu` as "item + item", `image`). Save the photo to `images/` as a compressed JPG about 1200px wide. The three newest archive entries with a photo are shown as "Past boxes" next to the order button.
+- **After a Saturday**: add that box to the TOP of `archive` in content.js (`label`, `date`, `menu` as "item + item", `images`). `images` lists every photo of that box, cover first (`images/name.jpg`, `images/name-2.jpg`…). Save the photos to `images/` as compressed JPGs about 1200px wide. Each archive card is a swipeable gallery of those photos; the three newest boxes show their cover as "Past boxes" next to the order button.
 - **No box one week**: add the Saturday ("YYYY-MM-DD") to `skipSaturdays`.
 - **Short message above the order button** (e.g. a break): set `notice.text` and `notice.until`; it hides itself after that date.
 - **Longer break**: set `paused` to a short message such as "Back on 10 January"; set it back to "" afterwards.

@@ -43,9 +43,11 @@
   $("ig-link").href = "https://ig.me/m/" + S.instagram;
 
   // the last three boxes, so people see what a box can be (not what this one will be)
-  $("recent-grid").innerHTML = S.archive.filter((a) => a.image).slice(0, 3).map((a) => `
+  // every photo of a box; older entries may still use a single `image`
+  const pics = (a) => a.images || (a.image ? [a.image] : []);
+  $("recent-grid").innerHTML = S.archive.filter((a) => pics(a).length).slice(0, 3).map((a) => `
     <figure>
-      <img src="${esc(a.image)}" alt="${esc(a.menu)}" loading="lazy">
+      <img src="${esc(pics(a)[0])}" alt="${esc(a.menu)}" loading="lazy">
       <figcaption><span class="tape tape-sm">${esc(a.label)} · ${short(a.date)}</span></figcaption>
     </figure>`).join("");
 
@@ -68,13 +70,40 @@
   $("popup-list").innerHTML = rows.join("");
 
   // ----- Archive -----
-  const withImg = S.archive.filter((a) => a.image);
-  const noImg = S.archive.filter((a) => !a.image);
-  $("archive-grid").innerHTML = withImg.map((a) => `
+  // each card is a little gallery: swipe on a phone, arrows on a computer
+  const withImg = S.archive.filter((a) => pics(a).length);
+  const noImg = S.archive.filter((a) => !pics(a).length);
+  const chev = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  $("archive-grid").innerHTML = withImg.map((a) => {
+    const p = pics(a);
+    const imgs = p.map((src, i) =>
+      `<img src="${esc(src)}" alt="${i ? "" : esc(a.menu)}" loading="lazy" width="900" height="900">`).join("");
+    const nav = p.length < 2 ? "" : `
+        <button class="g-btn g-prev" type="button" aria-label="Previous photo" hidden>${chev("M15 5l-7 7 7 7")}</button>
+        <button class="g-btn g-next" type="button" aria-label="Next photo">${chev("M9 5l7 7-7 7")}</button>
+        <span class="g-count"><span>1</span> / ${p.length}</span>`;
+    return `
     <figure class="archive-card">
-      <img src="${esc(a.image)}" alt="${esc(a.menu)}" loading="lazy" width="900" height="900">
+      <div class="gallery"><div class="g-track">${imgs}</div>${nav}</div>
       <figcaption><span class="tape tape-sm">${esc(a.label)} · ${short(a.date)}</span><span class="menu">${esc(a.menu)}</span></figcaption>
-    </figure>`).join("");
+    </figure>`;
+  }).join("");
+  document.querySelectorAll(".gallery").forEach((g) => {
+    const track = g.querySelector(".g-track");
+    const n = track.children.length;
+    if (n < 2) return;
+    const prev = g.querySelector(".g-prev"), next = g.querySelector(".g-next"), count = g.querySelector(".g-count span");
+    const at = () => Math.round(track.scrollLeft / track.clientWidth);
+    const go = (i) => track.scrollTo({ left: Math.max(0, Math.min(n - 1, i)) * track.clientWidth, behavior: "smooth" });
+    prev.addEventListener("click", () => go(at() - 1));
+    next.addEventListener("click", () => go(at() + 1));
+    track.addEventListener("scroll", () => {
+      const i = at();
+      count.textContent = i + 1;
+      prev.hidden = i === 0;
+      next.hidden = i === n - 1;
+    }, { passive: true });
+  });
   $("archive-text").innerHTML = noImg.map((a) =>
     `<li><b>${esc(a.label)}</b><span class="muted">${fmt(a.date, { day: "numeric", month: "short", year: "numeric" })}</span><br>${esc(a.menu)}</li>`).join("");
 

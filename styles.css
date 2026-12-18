@@ -137,6 +137,18 @@ section + section { border-top: 1px solid var(--line); }
 .archive-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 2.5vw, 36px) clamp(16px, 2vw, 28px); }
 .archive-card { margin: 0; }
 .archive-card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--paper-2); }
+/* one card = one box; every photo of it, side by side, snapping one at a time */
+.gallery { position: relative; }
+.g-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; }
+.g-track::-webkit-scrollbar { display: none; }
+.g-track img { flex: 0 0 100%; display: block; scroll-snap-align: start; scroll-snap-stop: always; }
+.g-btn { position: absolute; top: 50%; translate: 0 -50%; width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink); cursor: pointer; opacity: 0; transition: opacity .2s; }
+.g-btn svg { width: 18px; height: 18px; }
+.g-btn[hidden] { display: none; }
+.g-prev { left: 10px; } .g-next { right: 10px; }
+.gallery:hover .g-btn, .g-btn:focus-visible { opacity: 1; }
+@media (hover: none) and (pointer: coarse) { .g-btn { display: none; } }
+.g-count { position: absolute; right: 10px; bottom: 10px; padding: 3px 9px; border-radius: 99px; background: color-mix(in srgb, var(--paper) 88%, transparent); color: var(--ink); font-size: 12px; letter-spacing: .02em; font-variant-numeric: tabular-nums; pointer-events: none; }
 .archive-card figcaption { align-items: flex-start; flex-direction: column; gap: 10px; }
 .archive-card .menu { color: var(--ink); font-size: 15px; line-height: 1.45; }
 .archive-text { list-style: none; padding: 0; margin: 48px 0 0; columns: 2; column-gap: 48px; }

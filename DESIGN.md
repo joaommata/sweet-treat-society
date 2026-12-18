@@ -108,6 +108,7 @@ The photos are the colour of the brand. Keep shooting them the way Miguel alread
 - Content no wider than 1240px. Sections separated by a single hairline.
 - Left-aligned text; centred only for the sign-up block.
 - On phones, everything stacks in one column with the photo after the text.
+- In the archive, each box is one card holding all its photos: swipe on a phone, arrows on hover on a computer, a small "1 / 3" count in a paper pill. The first photo is the cover.
 
 ---
 
