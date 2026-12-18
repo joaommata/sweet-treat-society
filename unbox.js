@@ -122,7 +122,7 @@
     slips.forEach((el) => {
       const up = seg(p, 0.4, 0.66);
       const z = lerp(h * 0.3, h + (mobile ? 70 : 110), up);
-      const grow = lerp(0.8, mobile ? 1.25 : 1.6, seg(p, 0.48, 0.74));
+      const grow = lerp(0.8, mobile ? 1.25 : 1.42, seg(p, 0.48, 0.74));
       el.style.opacity = String(clamp((p - 0.4) / 0.08));
       el.style.transform = `translateY(${px(G.D * 0.08)}) translateZ(${px(z)}) rotateZ(${-Z - 2}deg) rotateX(${-R}deg) scale(${grow.toFixed(3)})`;
     });
