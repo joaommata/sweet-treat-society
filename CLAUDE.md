@@ -25,6 +25,7 @@ Hosted on Netlify, which redeploys automatically on every push to `main`.
 - **Price, deadline text, delivery area**: edit `box` in content.js.
 
 ## Style rules (keep them)
+The full design guide is in `DESIGN.md` (logo, colours, fonts, tape labels, photos, voice). Logo files for use outside the site are in `brand/`.
 - Copenhagen-bakery minimal: warm paper background (#f4f0e8), ink black, lots of space, photos do the work.
 - Headings Instrument Serif, body Instrument Sans, small labels on "masking tape" in Permanent Marker (`.tape`).
 - No extra colours, gradients, emoji or stock images. Only real photos of the bakes.
