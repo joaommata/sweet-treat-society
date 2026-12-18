@@ -1,0 +1,134 @@
+/* ---------- Unboxing hero: a kraft box that opens as you scroll ---------- */
+.unbox { position: relative; height: 250vh; max-width: none; padding: 0; border: 0; }
+.unbox + section { border-top: 0; }
+.stage {
+  position: sticky; top: 64px; height: calc(100vh - 64px); overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); align-items: center;
+  max-width: var(--max); margin: 0 auto; padding: 0 var(--pad);
+}
+
+/* copy on the left: the headline, then captions that swap as the box opens */
+.copy { position: relative; min-height: 340px; }
+.beat { position: absolute; inset: 0 0 auto 0; opacity: 0; transform: translateY(12px); transition: none; }
+.beat.first { opacity: 1; transform: none; }
+.beat h1 { font-size: clamp(42px, 5.4vw, 80px); }
+.beat h2 { font-size: clamp(36px, 4.4vw, 64px); }
+.beat .lede { margin-top: 22px; }
+.beat .actions { margin-top: 26px; }
+.scroll-hint { display: inline-flex; align-items: center; gap: 10px; margin-top: 30px; font-size: 14px; color: var(--muted); }
+.scroll-hint::after { content: ""; width: 1px; height: 34px; background: var(--ink); animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0%, 100% { transform: scaleY(0.3); } 50% { transform: scaleY(1); } }
+
+/* the 3D scene */
+.scene { position: relative; height: 100%; perspective: 1500px; perspective-origin: 50% 20%; }
+.rig { position: absolute; left: 54%; top: 52%; width: 0; height: 0; transform-style: preserve-3d; }
+.box {
+  --w: 360px; --d: 262px; --l: 106px;          /* base width, base depth, wall (slant) height */
+  position: absolute; left: calc(var(--w) / -2); top: calc(var(--d) / -2);
+  width: var(--w); height: var(--d); transform-style: preserve-3d;
+}
+.box div { position: absolute; transform-style: preserve-3d; backface-visibility: visible; }
+
+/* light kraft board like his takeaway boxes: beige-tan, matte, fine fibres */
+.kraft {
+  background-color: var(--k, #c6a87f);
+  background-image:
+    var(--edge, linear-gradient(transparent, transparent)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='s'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.6' numOctaves='1' seed='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .22 0 0 0 0 .15 0 0 0 0 .08 7 0 0 0 -4.75'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23s)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.75' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .15 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.012 .35' numOctaves='2' seed='9'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .12 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)'/%3E%3C/svg%3E");
+}
+.shade { position: absolute; inset: 0; background: #1b1209; opacity: 0; pointer-events: none; }
+/* light rim on the cut edge of each wall, a fold crease at each flap hinge */
+.wall-front .face { --edge: linear-gradient(to top, rgba(255,248,235,.45) 0 1.5px, transparent 2px); }
+.wall-back .face  { --edge: linear-gradient(to bottom, rgba(255,248,235,.45) 0 1.5px, transparent 2px); }
+.wall-left .face  { --edge: linear-gradient(to right, rgba(255,248,235,.45) 0 1.5px, transparent 2px); }
+.wall-right .face { --edge: linear-gradient(to left, rgba(255,248,235,.45) 0 1.5px, transparent 2px); }
+.flap-front { --edge: linear-gradient(to bottom, rgba(40,25,10,.22), transparent 5px); }
+.flap-left  { --edge: linear-gradient(to left, rgba(40,25,10,.22), transparent 5px); }
+.flap-right { --edge: linear-gradient(to right, rgba(40,25,10,.22), transparent 5px); }
+.floor { box-shadow: inset 0 0 26px rgba(40, 25, 10, .35); }
+
+/* contact shadow on the table, cast slightly back and to the right */
+.ground {
+  inset: -34px -44px -30px -26px; transform: translateZ(-1px) translate(16px, -10px);
+  background: radial-gradient(closest-side, rgba(45, 30, 15, .42), rgba(45, 30, 15, .18) 70%, rgba(45, 30, 15, 0));
+}
+.tape-shadow {
+  left: 50%; top: 50%; width: 252px; height: 113px; margin: -54px 0 0 -122px;
+  background: rgba(40, 25, 10, .22); filter: blur(3px); border-radius: 4px;
+}
+.floor { inset: 0; --k: #c4a67c; }
+.face { inset: 0; }
+.box .face, .box .flap { transform-style: flat; } /* they have no 3D children; flat keeps their cut-out shapes rendering correctly */
+.wall-front { --k: #b99a70; }                 /* outside face, in shadow */
+.wall-back  { --k: #d1b993; }                 /* inside face, catching light */
+.wall-left  { --k: #c8ad86; }
+.wall-right { --k: #c3a67e; }
+.flap { --k: #cbb08a; }
+.flap-front { clip-path: polygon(0 0, 100% 0, 95% 90%, 60% 90%, 59% 95%, 56.5% 99%, 53% 100%, 47% 100%, 43.5% 99%, 41% 95%, 40% 90%, 5% 90%); }
+.flap-back svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+.flap-left  { clip-path: polygon(0 16%, 8% 9%, 100% 0, 100% 100%, 8% 91%, 0 84%); --k: #c7ab84; }
+.flap-right { clip-path: polygon(0 0, 92% 9%, 100% 16%, 100% 84%, 92% 91%, 0 100%); --k: #c7ab84; }
+
+/* parchment sheet, slightly bigger than the floor and creased */
+.paper {
+  inset: 6px 8px 8px 6px; transform: translateZ(1px) rotate(-1deg);
+  background:
+    linear-gradient(115deg, transparent 47%, rgba(0,0,0,.035) 48%, transparent 52%),
+    linear-gradient(28deg, transparent 60%, rgba(0,0,0,.03) 61%, transparent 66%),
+    #f3eee4;
+  clip-path: polygon(1% 3%, 97% 0, 100% 96%, 4% 100%);
+  display: grid; place-items: center; text-align: center;
+}
+
+/* the masking-tape seal (his logo), cut into strips so it can peel back and curl (built in unbox.js) */
+.seal { left: 50%; top: 50%; width: 252px; height: 113px; margin: -56px 0 0 -126px; }
+.seal .seg { top: 0; height: 100%; }
+.seal .seg > i { position: absolute; inset: 0; backface-visibility: hidden; }
+.seal .seg > i.f { background: url("images/logo-tape-cream.svg") no-repeat; opacity: .96; }
+.seal .seg > i.b { background: #e4d8bc; transform: rotateY(180deg); }
+
+/* messages that rise out of the box, on slips of parchment */
+.slip {
+  left: 50%; top: 50%; width: 330px; margin-left: -165px; margin-top: -60px;
+  padding: 26px 26px 22px; background: #f7f2e8; opacity: 0;
+  box-shadow: 0 1px 0 rgba(0,0,0,.06), 0 14px 30px -18px rgba(60,40,20,.45);
+}
+.slip::before { /* a bit of tape holding the note */
+  content: ""; position: absolute; left: 50%; top: -12px; width: 86px; height: 24px; margin-left: -43px;
+  background: var(--tape); transform: rotate(-3deg);
+  clip-path: polygon(0 10%, 4% 0, 2% 35%, 5% 60%, 0 100%, 100% 92%, 97% 65%, 100% 40%, 96% 8%);
+}
+.slip p { margin: 0; font: 400 28px/1.15 var(--serif); color: var(--ink); text-align: center; }
+
+.shadow {
+  position: absolute; left: 54%; top: 52%; width: 560px; height: 380px; margin: -190px 0 0 -280px;
+  background: radial-gradient(closest-side, rgba(60, 40, 20, .14), rgba(60, 40, 20, 0));
+  transform: translateY(70px) scaleY(.42); filter: blur(6px); pointer-events: none;
+}
+
+@media (max-width: 860px) {
+  .unbox { height: 230vh; }
+  .stage { grid-template-columns: 1fr; grid-template-rows: auto 1fr; align-items: start; padding-top: 28px; top: 60px; height: calc(100vh - 60px); }
+  .copy { min-height: 230px; }
+  .beat h1 { font-size: clamp(38px, 10vw, 56px); }
+  .beat h2 { font-size: clamp(32px, 8.5vw, 46px); }
+  .beat .lede { font-size: 17px; margin-top: 14px; }
+  .scroll-hint { display: none; }
+  .rig, .shadow { left: 50%; }
+  .beat .btn-ghost { display: none; }
+  .box { --w: 236px; --d: 172px; --l: 72px; }
+  .seal { width: 170px; height: 76px; margin: -38px 0 0 -85px; }
+  .tape-shadow { width: 170px; height: 76px; margin: -36px 0 0 -82px; }
+  .slip { width: 230px; margin-left: -115px; margin-top: -48px; padding: 20px 18px 16px; }
+  .slip p { font-size: 23px; }
+  .shadow { width: 400px; height: 280px; margin: -140px 0 0 -200px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unbox { height: auto; }
+  .stage { position: relative; top: 0; height: auto; min-height: 80vh; padding-block: 48px; }
+  .scroll-hint::after { animation: none; }
+}

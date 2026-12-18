@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sweet Treat Society — Saturday microbakery in Leiden</title>
+  <meta name="claude:search" content="Website for a small Saturday microbakery in Leiden with occasional pop-ups in Lisbon. Visitors see this week's box of two bakes, how ordering and pickup work, upcoming pop-ups, an archive of past boxes with photos, and a newsletter sign-up. Minimal Copenhagen-bakery look: warm paper background, serif headings, masking-tape labels.">
+  <meta name="description" content="A tiny bakery that only opens on Saturdays. Reserve a surprise box by Tuesday and it’s delivered by bike anywhere in Leiden — with the occasional pop-up in Lisbon.">
+  <meta property="og:title" content="Sweet Treat Society">
+  <meta property="og:description" content="Saturday microbakery in Leiden, with occasional pop-ups in Lisbon.">
+  <meta property="og:image" content="images/rocher.jpg">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500&family=Instrument+Serif:ital@0;1&family=Permanent+Marker&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="unbox.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Sweet Treat Society, home">
+      <img src="images/logo-tape-cream-line.svg" alt="Sweet Treat Society" width="300" height="56">
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="#box">Order</a>
+      <a href="#saturdays">Saturdays</a>
+      <a href="#popups">Lisbon</a>
+      <a href="#archive">Archive</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="btn btn-small header-cta" href="#box">Reserve</a>
+  </header>
+
+  <main id="top">
+
+    <!-- HERO: the box opens as you scroll (unbox.css + unbox.js) -->
+    <section class="unbox" id="unbox" aria-label="Introduction">
+      <div class="stage">
+        <div class="copy">
+          <div class="beat first">
+            <p class="eyebrow">Saturday microbakery · Leiden</p>
+            <h1>A tiny bakery that only opens on <em>Saturdays.</em></h1>
+            <span class="scroll-hint">Scroll to open the box</span>
+            <p class="sr-only">Nobody knows what’s inside. Not even you.</p>
+          </div>
+          <div class="beat">
+            <h2>Reserve by Tuesday. <em>Open on Saturday.</em></h2>
+            <p class="lede">€7.50 a box, delivered by bike anywhere in Leiden.</p>
+            <div class="actions">
+              <a class="btn" href="#box">Reserve this Saturday’s box</a>
+              <a class="btn btn-ghost" href="#archive">See past boxes</a>
+            </div>
+          </div>
+        </div>
+        <div class="scene" aria-hidden="true">
+          <div class="shadow"></div>
+          <div class="rig">
+            <div class="box">
+              <div class="ground"></div><div class="floor kraft"><div class="paper"></div></div>
+              <div class="wall-back"><div class="face kraft"><i class="shade"></i></div><div class="flap flap-back"><svg viewBox="0 0 100 100" preserveAspectRatio="none"><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .32 0 0 0 0 .24 0 0 0 0 .15 0 0 0 .2 0"/><feComposite in2="SourceGraphic" operator="in"/></filter><polygon points="5,3 95,3 100,100 0,100" fill="#cbb08a"/><polygon points="5,3 95,3 100,100 0,100" fill="#cbb08a" filter="url(#grain)"/><linearGradient id="ov" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a0a" stop-opacity=".28"/><stop offset="1" stop-color="#2a1a0a" stop-opacity="0"/></linearGradient><rect class="overlap" x="2" y="24.5" width="96" height="6" fill="url(#ov)"/><rect x="41" y="14" width="18" height=".9" rx=".4" fill="rgba(70,48,25,.35)"/><rect y="97" width="100" height="3" fill="rgba(40,25,10,.18)"/><polygon class="shade" points="5,3 95,3 100,100 0,100" fill="#000" fill-opacity="0"/></svg></div></div>
+              <div class="wall-left"><div class="face kraft"><i class="shade"></i></div><div class="flap flap-left kraft"><i class="shade"></i></div></div>
+              <div class="wall-right"><div class="face kraft"><i class="shade"></i></div><div class="flap flap-right kraft"><i class="shade"></i></div></div>
+              <div class="wall-front"><div class="face kraft"><i class="shade"></i></div><div class="flap flap-front kraft"><i class="shade"></i></div></div>
+              <div class="tape-shadow"></div><div class="seal"></div>
+              <div class="slip"><p>Nobody knows what’s inside. <em>Not even you.</em></p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- THIS SATURDAY'S BOX (dates worked out in main.js from content.js) -->
+    <section class="box-section" id="box" aria-labelledby="box-title">
+      <div class="box-grid">
+        <div class="mystery">
+          <span class="tape" id="box-tape">This Saturday</span>
+          <h2 id="box-title">Order this Saturday’s box. <em>€7.50, delivered by bike.</em></h2>
+          <p class="notice" id="box-notice" hidden></p>
+          <p class="lede" id="box-intro">Send Miguel a message before Tuesday night with your name and address in Leiden. He’ll confirm, and your box arrives at your door on Saturday.</p>
+          <dl class="facts">
+            <div><dt>Price</dt><dd id="box-price"></dd></div>
+            <div><dt>Order by</dt><dd id="box-deadline"></dd></div>
+            <div><dt>Delivery</dt><dd id="box-delivery"></dd></div>
+            <div><dt>Where</dt><dd id="box-area"></dd></div>
+          </dl>
+          <div class="actions">
+            <a class="btn" id="wa-link" href="#" target="_blank" rel="noopener">Reserve on WhatsApp</a>
+            <a class="btn btn-ghost" id="ig-link" href="#" target="_blank" rel="noopener">DM on Instagram</a>
+          </div>
+          <p class="small muted">The WhatsApp message is already written for you. Just add your name and address.</p>
+        </div>
+        <div class="recent">
+          <div class="recent-grid" id="recent-grid"></div>
+          <p class="small muted">Past boxes. Never the same twice — <a href="#archive">see them all</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW SATURDAYS WORK -->
+    <section class="steps-section" id="saturdays" aria-labelledby="sat-title">
+      <div class="section-head">
+        <span class="tape">Leiden</span>
+        <h2 id="sat-title">How Saturdays work</h2>
+      </div>
+      <ol class="steps">
+        <li><span class="step-n">Tue</span><h3>Reserve by Tuesday night</h3><p>Message on WhatsApp or Instagram before Tuesday ends. One box is €7.50.</p></li>
+        <li><span class="step-n">Wed–Fri</span><h3>Don’t ask what’s in it</h3><p>That’s the point. Miguel tests, proves and bakes during the week, and the box stays a surprise.</p></li>
+        <li><span class="step-n">Sat</span><h3>Delivered by bike</h3><p>On Saturday Miguel cycles your box to your door, anywhere in Leiden. After that it goes on Instagram and into the archive.</p></li>
+      </ol>
+    </section>
+
+    <!-- LISBON POP-UPS (filled in from content.js) -->
+    <section class="popups-section" id="popups" aria-labelledby="popups-title">
+      <div class="section-head">
+        <span class="tape">Lisboa</span>
+        <h2 id="popups-title">Pop-ups in Lisbon</h2>
+      </div>
+      <p class="lede narrow">Every so often the society travels home to Lisbon, with boxes delivered around the city. Pop-ups are announced to the list first.</p>
+      <ul class="popup-list" id="popup-list"></ul>
+    </section>
+
+    <!-- ARCHIVE (filled in from content.js) -->
+    <section class="archive-section" id="archive" aria-labelledby="archive-title">
+      <div class="section-head">
+        <span class="tape">Archive</span>
+        <h2 id="archive-title">Past boxes</h2>
+      </div>
+      <div class="archive-grid" id="archive-grid"></div>
+      <ul class="archive-text" id="archive-text"></ul>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about-section" id="about" aria-labelledby="about-title">
+      <div class="section-head">
+        <span class="tape">About</span>
+        <h2 id="about-title">The society</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p class="big">Sweet Treat Society is Miguel Mata’s Saturday microbakery: a scientist on weekdays, a baker at the weekend.</p>
+          <p>Miguel is from Lisbon and is doing his PhD at Leiden University. He bakes the way he works in the lab — change one variable, take notes, try again — so every recipe goes through a few rounds of testing before it makes it into a box. He’s especially hooked on fermentation: sourdough, slow-proved doughs, anything that gets better with time.</p>
+          <p>The approach comes from the small bakeries of Copenhagen — a few things, made carefully. The flavours often come from home: pão-de-ló, Madeira honey cake, Portuguese “god’s bread”.</p>
+          <p>Follow Miguel at <a id="maker-link" href="#" target="_blank" rel="noopener">@pasteldemata</a>.</p>
+        </div>
+        <figure class="about-photo"><img src="images/miguel.jpg" alt="Miguel Mata pulling a face, holding a glass mug to each ear, with his freshly bleached hair wrapped in cling film" width="900" height="1179" loading="lazy"><figcaption><span class="tape tape-sm">Miguel</span> Mid-bleach. Not mid-bake.</figcaption></figure>
+      </div>
+    </section>
+
+    <!-- SIGN-UP -->
+    <section class="society-section" id="society" aria-labelledby="society-title">
+      <img class="society-logo" src="images/logo-tape-cream.svg" alt="" width="330" height="148" loading="lazy">
+      <h2 id="society-title">Join the society</h2>
+      <p class="lede narrow">A short reminder every Monday so you never miss the Tuesday deadline — and first word on Lisbon pop-ups. Nothing else.</p>
+      <form class="signup" name="society" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="society">
+        <p class="hidden"><label>Leave this empty <input name="bot-field"></label></p>
+        <label class="sr-only" for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="your@email.com" required autocomplete="email">
+        <label class="sr-only" for="city">City</label>
+        <select id="city" name="city">
+          <option value="Leiden">Leiden</option>
+          <option value="Lisbon">Lisbon</option>
+          <option value="Both">Both</option>
+        </select>
+        <button class="btn" type="submit">Sign up</button>
+      </form>
+      <p class="form-msg" id="form-msg" role="status" aria-live="polite"></p>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <img src="images/logo-tape-cream-line.svg" alt="Sweet Treat Society" width="220" height="41" loading="lazy">
+      <p class="muted small">Saturday microbakery in Leiden · occasional pop-ups in Lisbon</p>
+    </div>
+    <nav class="footer-links" aria-label="Elsewhere">
+      <a id="footer-ig" href="#" target="_blank" rel="noopener">Instagram</a>
+      <a id="footer-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
+    <p class="muted small">© <span id="year">2026</span> Sweet Treat Society</p>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+  <script src="unbox.js"></script>
+</body>
+</html>
